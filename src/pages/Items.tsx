@@ -72,7 +72,7 @@ export default function Items() {
           <Button size="sm" onClick={() => setParam('new', '1')}><Plus size={18} />Add</Button>
         </>} />
 
-      <div className="sticky top-0 z-20 space-y-2 bg-sand-50/95 px-4 pb-2 pt-1 backdrop-blur md:px-8">
+      <div className="top-safe sticky z-20 space-y-2 bg-sand-50/95 px-4 pb-2 pt-1 backdrop-blur md:px-8">
         <div className="flex gap-2">
           <div className="flex-1"><SearchBar value={q} onChange={setQ} placeholder="Search items, SKU…" /></div>
           <button onClick={() => setShowFilters((v) => !v)} aria-label="Filters"

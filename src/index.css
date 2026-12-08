@@ -26,7 +26,21 @@
   --color-muted: #6b756f;
 }
 
-html, body, #root { height: 100%; }
+/* Safe-area insets (notch / Dynamic Island / home indicator) as variables so they're
+   used consistently and can be overridden in tests. */
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+}
+
+html { height: 100%; }
+/* iOS home-screen apps with a translucent status bar report a layout viewport that is
+   shorter than the screen by the top inset, so fixed bottom bars float up on short pages.
+   Making the document at least screen + inset tall pins them to the real bottom. */
+@supports (-webkit-touch-callout: none) {
+  html { min-height: calc(100% + var(--sat)); }
+}
+body, #root { min-height: 100%; }
 
 body {
   @apply bg-sand-50 text-ink font-sans antialiased;
@@ -37,11 +51,19 @@ body {
 /* iOS: avoid zoom on focus by keeping inputs >= 16px */
 input, select, textarea { font-size: 16px; }
 
-.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.pb-safe { padding-bottom: var(--sab); }
 /* base padding + iPhone home-indicator inset (a plain pb-* would be overridden by .pb-safe) */
-.pb-safe-3 { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
-.pb-safe-10 { padding-bottom: calc(2.5rem + env(safe-area-inset-bottom)); }
-.pt-safe { padding-top: env(safe-area-inset-top); }
+.pb-safe-3 { padding-bottom: calc(0.75rem + var(--sab)); }
+.pb-safe-4 { padding-bottom: calc(1rem + var(--sab)); }
+.pb-safe-10 { padding-bottom: calc(2.5rem + var(--sab)); }
+.pt-safe { padding-top: var(--sat); }
+.top-safe { top: var(--sat); }
+.h-safe-top { height: var(--sat); }
+/* main content: clear the status bar on top, the tab bar (4rem) + FAB overhang + home indicator below */
+.app-main { padding-top: var(--sat); padding-bottom: calc(6rem + var(--sab)); }
+@media (min-width: 768px) { .app-main { padding-top: 0; padding-bottom: 2.5rem; } }
+/* bottom sheet can never grow under the status bar */
+.sheet-max-h { max-height: calc(100dvh - var(--sat) - 12px); }
 
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { scrollbar-width: none; }

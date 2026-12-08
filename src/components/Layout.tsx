@@ -48,7 +48,10 @@ export default function Layout() {
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 pb-28 md:pb-10">
+      {/* Opaque strip behind the iPhone status bar / Dynamic Island so scrolled content never shows under the clock */}
+      <div aria-hidden className="h-safe-top pointer-events-none fixed inset-x-0 top-0 z-30 bg-sand-50 md:hidden" />
+
+      <main className="app-main min-w-0 flex-1">
         <Suspense fallback={<div className="p-8 text-center text-sm text-muted">Loading…</div>}><Outlet /></Suspense>
       </main>
 

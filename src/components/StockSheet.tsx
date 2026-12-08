@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ArrowDownToLine, ArrowUpFromLine, Trash, Undo2, ClipboardCheck, Search } from 'lucide-react'
-import { Sheet, Button, Field, Input, Select, Textarea, Thumb, toast } from './ui'
+import { Sheet, Button, Field, Input, Select, Textarea, Thumb, toast, canAutoFocus } from './ui'
 import { recordTransaction, round } from '../lib/db'
 import { useCategoryTree, useItems, useSettings, useSuppliers } from '../lib/hooks'
 import { TX_META, WASTAGE_REASONS, GST_RATES, type TxType } from '../lib/constants'
@@ -116,7 +116,7 @@ function StockEntry({ initial, onClose }: { initial: OpenArgs; onClose: () => vo
         <div>
           <div className="relative mb-3">
             <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
-            <Input autoFocus placeholder="Search item to record…" value={q} onChange={(e) => setQ(e.target.value)} className="pl-11" />
+            <Input autoFocus={canAutoFocus} placeholder="Search item to record…" value={q} onChange={(e) => setQ(e.target.value)} className="pl-11" />
           </div>
           {items.length === 0 && <p className="py-8 text-center text-sm text-muted">No items yet. Add items first from the Items tab.</p>}
           <div className="divide-y divide-sand-200 rounded-2xl border border-sand-200 bg-white">

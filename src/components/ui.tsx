@@ -55,7 +55,29 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
 }
 
 // ---------- Sheet / Modal (bottom sheet on mobile, dialog on desktop) ----------
+/** Touch devices: don't auto-focus inputs (the keyboard would cover the sheet before the user sees it). */
+export const canAutoFocus = typeof window !== 'undefined' && window.matchMedia?.('(pointer: fine)').matches
+
+/** Height of the on-screen keyboard (iOS doesn't resize the layout viewport for it). */
+function useKeyboardInset(active: boolean) {
+  const [vv, setVv] = useState<{ kb: number; h: number } | null>(null)
+  useEffect(() => {
+    const v = window.visualViewport
+    if (!active || !v) return
+    const update = () => {
+      const kb = Math.max(0, Math.round(window.innerHeight - v.height - v.offsetTop))
+      setVv(kb > 80 ? { kb, h: v.height } : null)
+    }
+    update()
+    v.addEventListener('resize', update)
+    v.addEventListener('scroll', update)
+    return () => { v.removeEventListener('resize', update); v.removeEventListener('scroll', update) }
+  }, [active])
+  return vv
+}
+
 export function Sheet({ open, onClose, title, children, footer }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode }) {
+  const kb = useKeyboardInset(open)
   useEffect(() => {
     if (!open) return
     const prev = document.body.style.overflow
@@ -68,14 +90,15 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
   return (
     <div className="fixed inset-0 z-50 flex items-end md:items-center md:justify-center">
       <div className="absolute inset-0 bg-forest-900/40 backdrop-blur-[2px] animate-fade" onClick={onClose} />
-      <div className="relative flex max-h-[92dvh] w-full flex-col rounded-t-3xl bg-sand-50 shadow-2xl animate-sheet md:max-w-xl md:rounded-3xl">
+      <div style={kb ? { marginBottom: kb.kb, maxHeight: `calc(${kb.h}px - var(--sat) - 12px)` } : undefined}
+        className="sheet-max-h relative flex w-full flex-col rounded-t-3xl bg-sand-50 shadow-2xl animate-sheet md:max-w-xl md:rounded-3xl">
         <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-sand-300 md:hidden" />
         <div className="flex items-center justify-between px-5 pt-3 pb-2 md:pt-5">
           <h2 className="font-display text-xl font-semibold">{title}</h2>
           <IconButton onClick={onClose} aria-label="Close"><X size={20} /></IconButton>
         </div>
-        <div className="flex-1 overflow-y-auto px-5 pb-4">{children}</div>
-        {footer && <div className="border-t border-sand-200 bg-white/70 px-5 pt-3 pb-safe-3 md:rounded-b-3xl">{footer}</div>}
+        <div className={cx('flex-1 overflow-y-auto overscroll-contain px-5', footer || kb ? 'pb-4' : 'pb-safe-4')}>{children}</div>
+        {footer && <div className={cx('border-t border-sand-200 bg-white/70 px-5 pt-3 md:rounded-b-3xl', kb ? 'pb-3' : 'pb-safe-3')}>{footer}</div>}
       </div>
     </div>
   )

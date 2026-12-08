@@ -82,7 +82,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
 function Splash({ text }: { text?: string }) {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-4 bg-forest-900 text-sand-100">
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-forest-900 text-sand-100">
       <img src="/brand/logo-white.png" alt="Four Elements, Karjat" className="w-48 animate-pulse" />
       {text && <p className="text-sm text-sand-300">{text}</p>}
     </div>
@@ -105,7 +105,7 @@ function Login() {
   }
 
   return (
-    <div className="flex min-h-full flex-col bg-forest-900">
+    <div className="flex min-h-dvh flex-col bg-forest-900">
       <div className="flex flex-1 flex-col items-center justify-end px-6 pb-10 pt-16 text-center text-sand-100">
         <img src="/brand/logo-white.png" alt="Four Elements, Karjat" className="w-60 max-w-[70vw]" />
         <div className="mt-6 h-px w-16 bg-sand-300/30" />

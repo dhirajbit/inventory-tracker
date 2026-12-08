@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Mail, Phone, Plus, Truck, Pencil } from 'lucide-react'
 import { db, uid, saveSupplier, updateSupplier, deleteSupplier, type Supplier } from '../lib/db'
 import { useItems, useSuppliers } from '../lib/hooks'
-import { Button, Card, Empty, Field, Input, PageHeader, SearchBar, Sheet, Textarea, confirmAction, toast } from '../components/ui'
+import { Button, Card, Empty, Field, Input, PageHeader, SearchBar, Sheet, Textarea, confirmAction, toast, canAutoFocus } from '../components/ui'
 import { DAY, fmtINRShort } from '../lib/utils'
 
 const NONE: never[] = []
@@ -80,7 +80,7 @@ function SupplierForm({ value, onClose }: { value: Partial<Supplier>; onClose: (
     <Sheet open onClose={onClose} title={value.id ? 'Edit supplier' : 'New supplier'}
       footer={<div className="flex gap-2">{value.id && <Button variant="danger" onClick={remove}>Delete</Button>}<Button className="flex-1" disabled={!f.name.trim()} onClick={save}>Save</Button></div>}>
       <div className="space-y-4">
-        <Field label="Business name *"><Input value={f.name} onChange={set('name')} autoFocus={!value.id} /></Field>
+        <Field label="Business name *"><Input value={f.name} onChange={set('name')} autoFocus={!value.id && canAutoFocus} /></Field>
         <Field label="Contact person"><Input value={f.contactPerson} onChange={set('contactPerson')} /></Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Phone / WhatsApp"><Input type="tel" inputMode="tel" value={f.phone} onChange={set('phone')} placeholder="+91" /></Field>

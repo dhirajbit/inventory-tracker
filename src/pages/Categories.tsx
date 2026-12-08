@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Plus, Pencil, ChevronRight, Tag, Shapes } from 'lucide-react'
 import { uid, deleteCategory, deleteLabel, saveCategory, updateCategory, saveLabel, updateLabel, type Category, type Label } from '../lib/db'
 import { useCategoryTree, useItems, useLabels } from '../lib/hooks'
-import { Button, Card, Empty, Field, ImageUpload, Input, PageHeader, Select, Sheet, Textarea, Thumb, confirmAction, toast } from '../components/ui'
+import { Button, Card, Empty, Field, ImageUpload, Input, PageHeader, Select, Sheet, Textarea, Thumb, confirmAction, toast, canAutoFocus } from '../components/ui'
 import { cx, fmtINRShort } from '../lib/utils'
 
 const SWATCHES = ['#2f7d5b', '#16a085', '#3d7ea6', '#5b8fb9', '#6a4ce2', '#9b59b6', '#c39bd3', '#ee7fac', '#c0392b', '#a63d40', '#c2683a', '#e67e22', '#f39c12', '#c9a227', '#b5835a', '#6f4e37', '#7f8c8d', '#34495e']
@@ -159,7 +159,7 @@ function CategoryForm({ value, roots, hasKids, onClose }: { value: Partial<Categ
     <Sheet open onClose={onClose} title={isEdit ? 'Edit category' : 'New category'}
       footer={<div className="flex gap-2">{isEdit && <Button variant="danger" onClick={remove}>Delete</Button>}<Button className="flex-1" disabled={!f.name.trim()} onClick={save}>Save</Button></div>}>
       <div className="space-y-4">
-        <Field label="Name *"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="e.g. Bar & Liquor" autoFocus={!isEdit} /></Field>
+        <Field label="Name *"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="e.g. Bar & Liquor" autoFocus={!isEdit && canAutoFocus} /></Field>
         <Field label="Parent category" hint={hasKids ? 'Has subcategories, so it stays top-level' : 'Leave empty for a top-level category'}>
           <Select value={f.parentId} disabled={hasKids} onChange={(e) => setF({ ...f, parentId: e.target.value })}>
             <option value="">— Top level —</option>
@@ -192,7 +192,7 @@ function LabelForm({ value, onClose }: { value: Partial<Label>; onClose: () => v
     <Sheet open onClose={onClose} title={isEdit ? 'Edit label' : 'New label'}
       footer={<div className="flex gap-2">{isEdit && <Button variant="danger" onClick={remove}>Delete</Button>}<Button className="flex-1" disabled={!f.name.trim()} onClick={save}>Save</Button></div>}>
       <div className="space-y-4">
-        <Field label="Name *"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="e.g. Jain-friendly" autoFocus={!isEdit} /></Field>
+        <Field label="Name *"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="e.g. Jain-friendly" autoFocus={!isEdit && canAutoFocus} /></Field>
         <Appearance round icon={f.icon} color={f.color} image={f.image} onIcon={(icon) => setF({ ...f, icon })} onColor={(color) => setF({ ...f, color })} onImage={(image) => setF({ ...f, image })} />
       </div>
     </Sheet>
