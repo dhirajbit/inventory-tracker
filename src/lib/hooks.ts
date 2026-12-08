@@ -11,7 +11,7 @@ export const useItems = () => useLiveQuery(() => db.items.orderBy('name').toArra
 export const useSuppliers = () => useLiveQuery(() => db.suppliers.orderBy('name').toArray(), []) ?? (EMPTY as Supplier[])
 
 const FALLBACK_SETTINGS: Settings = {
-  id: 'app', resortName: 'My Resort', departments: DEFAULT_DEPARTMENTS, locations: DEFAULT_LOCATIONS, expiryAlertDays: 7, seeded: false,
+  id: 'app', resortName: 'Four Elements, Karjat', departments: DEFAULT_DEPARTMENTS, locations: DEFAULT_LOCATIONS, expiryAlertDays: 7, seeded: false,
 }
 export const useSettings = () => useLiveQuery(() => db.settings.get('app'), []) ?? FALLBACK_SETTINGS
 

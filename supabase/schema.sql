@@ -82,7 +82,7 @@ create index if not exists tx_date_idx on public.transactions(date);
 
 create table if not exists public.settings (
   id text primary key default 'app',
-  resort_name text not null default 'My Resort',
+  resort_name text not null default 'Four Elements, Karjat',
   departments text[] not null default '{}',
   locations text[] not null default '{}',
   expiry_alert_days integer not null default 7,

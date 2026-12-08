@@ -26,12 +26,9 @@ export default function Layout() {
     <div className="min-h-full md:flex">
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-sand-200 bg-forest-900 px-4 py-6 text-sand-100 md:flex">
-        <div className="mb-8 flex items-center gap-3 px-2">
-          <img src="/icon.svg" alt="" className="h-10 w-10 rounded-xl" />
-          <div className="min-w-0">
-            <div className="font-display text-lg leading-tight font-semibold">Store Room</div>
-            <div className="truncate text-xs text-sand-300">{settings.resortName}</div>
-          </div>
+        <div className="mb-8 px-2">
+          <img src="/brand/logo-white.png" alt={settings.resortName} className="w-40" />
+          <div className="mt-3 text-xs font-medium uppercase tracking-[0.14em] text-sand-300">Store Room</div>
         </div>
         <button onClick={() => openStock()} className="mb-6 flex h-12 items-center justify-center gap-2 rounded-xl bg-terra-500 font-medium text-white hover:bg-terra-600">
           <Plus size={20} /> Stock entry

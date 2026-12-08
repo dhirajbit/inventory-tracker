@@ -239,7 +239,7 @@ export async function ensureSeeded() {
   await upsert('categories', cats.filter((c) => c.parentId))
   await upsert('labels', SEED_LABELS.map((l) => ({ id: uid(), ...l, createdAt: now })))
   await upsert('settings', {
-    id: 'app', resortName: 'My Resort', departments: DEFAULT_DEPARTMENTS, locations: DEFAULT_LOCATIONS, expiryAlertDays: 7, seeded: true,
+    id: 'app', resortName: 'Four Elements, Karjat', departments: DEFAULT_DEPARTMENTS, locations: DEFAULT_LOCATIONS, expiryAlertDays: 7, seeded: true,
   } as Settings)
 }
 

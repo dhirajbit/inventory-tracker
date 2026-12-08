@@ -75,7 +75,7 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
           <IconButton onClick={onClose} aria-label="Close"><X size={20} /></IconButton>
         </div>
         <div className="flex-1 overflow-y-auto px-5 pb-4">{children}</div>
-        {footer && <div className="border-t border-sand-200 bg-white/70 px-5 py-3 pb-safe md:rounded-b-3xl"><div className="pb-2 md:pb-0">{footer}</div></div>}
+        {footer && <div className="border-t border-sand-200 bg-white/70 px-5 pt-3 pb-safe-3 md:rounded-b-3xl">{footer}</div>}
       </div>
     </div>
   )

@@ -304,7 +304,7 @@ function Hero({ name }: { name: string }) {
         <p className="text-sm text-muted">{greet} · {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1 className="font-display text-[26px] leading-tight font-semibold md:text-3xl">{name}</h1>
       </div>
-      <img src="/icon.svg" alt="" className="h-11 w-11 rounded-xl md:hidden" />
+      <img src="/icon-rounded-128.png" alt="" className="h-11 w-11 rounded-xl md:hidden" />
     </div>
   )
 }

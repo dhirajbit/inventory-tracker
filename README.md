@@ -1,4 +1,4 @@
-# Store Room · Resort Inventory Tracker
+# Store Room · Four Elements, Karjat
 
 A mobile-first, installable (PWA) inventory and consumption tracker built for an Indian resort.
 It covers groceries, F&B, bar, guest amenities, linen, housekeeping, engineering and more.

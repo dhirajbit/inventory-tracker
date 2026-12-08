@@ -83,7 +83,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
 function Splash({ text }: { text?: string }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-4 bg-forest-900 text-sand-100">
-      <img src="/icon.svg" alt="" className="h-16 w-16 animate-pulse rounded-2xl" />
+      <img src="/brand/logo-white.png" alt="Four Elements, Karjat" className="w-48 animate-pulse" />
       {text && <p className="text-sm text-sand-300">{text}</p>}
     </div>
   )
@@ -107,11 +107,12 @@ function Login() {
   return (
     <div className="flex min-h-full flex-col bg-forest-900">
       <div className="flex flex-1 flex-col items-center justify-end px-6 pb-10 pt-16 text-center text-sand-100">
-        <img src="/icon.svg" alt="" className="h-20 w-20 rounded-3xl shadow-xl" />
-        <h1 className="mt-5 font-display text-3xl font-semibold">Store Room</h1>
-        <p className="mt-1 text-sm text-sand-300">Resort inventory & consumption tracker</p>
+        <img src="/brand/logo-white.png" alt="Four Elements, Karjat" className="w-60 max-w-[70vw]" />
+        <div className="mt-6 h-px w-16 bg-sand-300/30" />
+        <h1 className="mt-5 font-display text-2xl font-semibold">Store Room</h1>
+        <p className="mt-1 text-sm text-sand-300">Inventory & consumption tracker</p>
       </div>
-      <form onSubmit={submit} className="rounded-t-[32px] bg-sand-50 px-6 pb-10 pt-8 pb-safe md:mx-auto md:mb-16 md:w-full md:max-w-md md:rounded-[32px]">
+      <form onSubmit={submit} className="rounded-t-[32px] bg-sand-50 px-6 pt-8 pb-safe-10 md:mx-auto md:mb-16 md:w-full md:max-w-md md:rounded-[32px] md:pb-10">
         <h2 className="font-display text-xl font-semibold">Admin login</h2>
         <div className="mt-5 space-y-3">
           <label className="relative block">
